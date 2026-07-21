@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bali — Pulau Dewata | soulatourandtravel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16231F;
+    --jungle:#1F4D3D;
+    --jungle-deep:#123328;
+    --gold:#C9A227;
+    --sand:#EDE3D0;
+    --clay:#C1613F;
+    --paper:#FBF8F2;
+    --line: rgba(22,35,31,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--clay);
+  }
+  a{color:inherit;}
+  #tentang-kami, #intro, #paket, #highlight, #kontak{scroll-margin-top:90px;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,248,242,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:1.3rem;
+    font-weight:600;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo svg{width:26px; height:26px;}
+  .navlinks{display:flex; gap:34px; list-style:none; font-size:0.88rem; letter-spacing:0.02em;}
+  .navlinks a{text-decoration:none; position:relative; padding-bottom:4px;}
+  .navlinks a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--clay); transition:width 0.25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--jungle); color:var(--paper);
+    padding:10px 20px; border-radius:2px;
+    font-size:0.82rem; letter-spacing:0.03em;
+    text-decoration:none;
+    border:1px solid var(--jungle);
+    transition:background 0.2s ease;
+  }
+  .nav-cta:hover{background:var(--jungle-deep);}
+  .menu-toggle{
+    display:none; background:none; border:none; cursor:pointer;
+    width:32px; height:32px; padding:0; position:relative; z-index:60;
+  }
+  .menu-toggle span{
+    display:block; width:24px; height:2px; background:var(--ink);
+    position:absolute; left:4px; transition:transform 0.25s ease, opacity 0.2s ease;
+  }
+  .menu-toggle span:nth-child(1){top:11px;}
+  .menu-toggle span:nth-child(2){top:19px;}
+  .menu-toggle.open span:nth-child(1){transform:translateY(4px) rotate(45deg);}
+  .menu-toggle.open span:nth-child(2){transform:translateY(-4px) rotate(-45deg);}
+
+  .mobile-menu{
+    display:none;
+    position:fixed; inset:0; top:64px;
+    background:var(--paper);
+    z-index:45;
+    padding:20px 32px 40px;
+    border-top:1px solid var(--line);
+    overflow-y:auto;
+  }
+  .mobile-menu.open{display:block;}
+  .mobile-menu ul{list-style:none; display:flex; flex-direction:column; gap:22px;}
+  .mobile-menu a{
+    text-decoration:none; font-family:'Fraunces', serif; font-size:1.5rem;
+  }
+  .mobile-menu .nav-cta{display:inline-block; margin-top:30px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:var(--ink);
+    color:var(--paper);
+    overflow:hidden;
+    padding:90px 32px 70px;
+  }
+  .hero-inner{
+    max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:end;
+    position:relative; z-index:2;
+  }
+  .hero .eyebrow{color:var(--gold);}
+  .hero h1{
+    font-size:clamp(3rem, 7vw, 5.4rem);
+    line-height:0.95;
+    margin:14px 0 22px;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--gold); font-weight:500;
+  }
+  .hero p{
+    max-width:440px; color:rgba(251,248,242,0.78); font-size:1.02rem; margin-bottom:28px;
+  }
+  .hero-actions{display:flex; gap:16px; margin-bottom:56px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--gold); color:var(--ink); border:1px solid var(--gold);
+    padding:14px 26px; text-decoration:none; font-weight:500; font-size:0.92rem;
+    letter-spacing:0.02em; border-radius:2px;
+    transition:transform 0.2s ease, background 0.2s ease;
+    display:inline-block;
+  }
+  .btn-primary:hover{transform:translateY(-2px); background:#dab53a;}
+  .btn-ghost{
+    border:1px solid rgba(251,248,242,0.4); color:var(--paper);
+    padding:14px 26px; text-decoration:none; font-size:0.92rem; border-radius:2px;
+    transition:border-color 0.2s ease, background 0.2s ease;
+  }
+  .btn-ghost:hover{border-color:var(--paper); background:rgba(251,248,242,0.08);}
+
+  .gate-wrap{
+    position:relative; align-self:end; justify-self:end;
+    width:100%; max-width:340px;
+  }
+  .gate-wrap svg{width:100%; height:auto;}
+
+  .hero-bottom{
+    position:relative; z-index:2;
+    display:flex; justify-content:space-between; align-items:flex-end;
+    padding:0 0 26px;
+    border-top:1px solid rgba(251,248,242,0.14);
+    margin-top:10px; padding-top:26px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.76rem;
+    color:rgba(251,248,242,0.55);
+    letter-spacing:0.05em;
+  }
+  .hero-bg-pattern{
+    position:absolute; inset:0; opacity:0.16; z-index:1;
+    background-image: repeating-linear-gradient(115deg, transparent, transparent 64px, rgba(201,162,39,0.5) 64px, rgba(201,162,39,0.5) 65px);
+  }
+
+  /* ---------- INTRO ---------- */
+  .intro{
+    padding:100px 32px 80px;
+    max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:0.9fr 1.4fr; gap:60px;
+  }
+  .intro-label{position:sticky; top:110px; height:fit-content;}
+  .intro-label h2{font-size:2rem; margin-top:10px;}
+  .intro-text p{font-size:1.12rem; color:#33433d; margin-bottom:18px; max-width:640px;}
+  .intro-text p:first-child{
+    font-size:1.32rem; font-family:'Fraunces', serif; font-weight:500; color:var(--ink);
+    line-height:1.4;
+  }
+  .stat-row{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+    margin-top:40px; max-width:640px;
+  }
+  .stat{border-top:1px solid var(--line); padding-top:14px;}
+  .stat b{display:block; font-family:'Fraunces',serif; font-size:1.8rem; color:var(--jungle);}
+  .stat span{font-size:0.8rem; color:#66756e;}
+
+  /* ---------- ABOUT US ---------- */
+  .about-us{
+    padding:100px 32px 90px;
+    max-width:1180px; margin:0 auto;
+    border-top:1px solid var(--line);
+  }
+  .about-head{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;
+    margin-bottom:56px;
+  }
+  .about-head h2{font-size:2.4rem; margin-top:10px;}
+  .about-head p{color:#4c5b54; max-width:360px; font-size:0.95rem;}
+  .about-grid{
+    display:grid; grid-template-columns:0.85fr 1.15fr; gap:60px; align-items:start;
+  }
+  .about-visual{display:flex; flex-direction:column; gap:24px;}
+  .about-card{
+    background:var(--sand);
+    border:1px solid var(--line);
+    padding:30px 24px;
+    display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px;
+  }
+  .about-card .cap{
+    font-family:'IBM Plex Mono', monospace; font-size:0.7rem;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--clay);
+  }
+  .about-logo-mark{width:64px; height:64px;}
+  .about-logo-mark svg{width:100%; height:100%;}
+  .about-mascot-mark{width:104px; height:104px;}
+  .about-mascot-mark svg{width:100%; height:100%;}
+  .about-card h4{font-family:'Fraunces', serif; font-size:1.02rem; font-weight:500;}
+  .about-copy p{font-size:1.02rem; color:#33433d; margin-bottom:18px; max-width:600px;}
+  .about-copy p:first-child{
+    font-size:1.22rem; font-family:'Fraunces', serif; font-weight:500; color:var(--ink); line-height:1.45;
+  }
+  .about-points{list-style:none; margin-top:26px; display:grid; gap:13px; max-width:560px;}
+  .about-points li{
+    position:relative; padding-left:18px; padding-top:12px;
+    font-size:0.92rem; color:#33433d;
+    border-top:1px solid var(--line);
+  }
+  .about-points li::before{
+    content:""; position:absolute; left:0; top:20px;
+    width:6px; height:6px; border-radius:50%; background:var(--clay);
+  }
+
+  /* ---------- PACKAGES ---------- */
+  .packages{background:var(--sand); padding:90px 32px;}
+  .section-head{
+    max-width:1180px; margin:0 auto 44px;
+    display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;
+  }
+  .section-head h2{font-size:2.4rem;}
+  .section-head p{color:#4c5b54; max-width:380px; font-size:0.95rem;}
+  .pkg-grid{
+    max-width:980px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(2, 1fr); gap:30px;
+  }
+  .pkg-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .pkg-card:hover{transform:translateY(-6px); box-shadow:0 18px 34px rgba(22,35,31,0.12);}
+  .pkg-img{
+    width:100%; height:240px; object-fit:cover;
+    display:block;
+    filter:saturate(1.02);
+    transition:transform 0.5s ease;
+  }
+  .pkg-card:hover .pkg-img{transform:scale(1.05);}
+  .pkg-img-wrap{overflow:hidden;}
+  .pkg-body{padding:28px 26px 30px;}
+  .pkg-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.68rem;
+    letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--jungle); border:1px solid var(--jungle);
+    display:inline-block; padding:4px 10px; margin-bottom:18px;
+  }
+  .pkg-card h3{font-size:1.5rem; margin-bottom:10px;}
+  .pkg-card p{font-size:0.92rem; color:#4c5b54; margin-bottom:22px;}
+  .pkg-meta{
+    display:flex; justify-content:space-between; align-items:center;
+    border-top:1px solid var(--line); padding-top:16px;
+    font-size:0.84rem;
+  }
+  .pkg-meta .price{color:var(--clay); font-weight:500;}
+  .pkg-arrow{
+    width:30px; height:30px; border-radius:50%; border:1px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    transition:background 0.2s ease, transform 0.2s ease;
+  }
+  .pkg-card:hover .pkg-arrow{background:var(--ink); transform:rotate(45deg);}
+  .pkg-arrow svg{width:14px; height:14px; stroke:var(--ink);}
+  .pkg-card:hover .pkg-arrow svg{stroke:var(--paper);}
+
+  /* ---------- PACKAGE MODAL ---------- */
+  .pkg-modal-overlay{
+    display:none;
+    position:fixed; inset:0; z-index:100;
+    background:rgba(18,51,40,0.55);
+    backdrop-filter:blur(3px);
+    padding:40px 20px;
+    overflow-y:auto;
+  }
+  .pkg-modal-overlay.open{display:flex; align-items:flex-start; justify-content:center;}
+  .pkg-modal{
+    background:var(--paper);
+    max-width:720px; width:100%;
+    margin:auto;
+    position:relative;
+    box-shadow:0 30px 60px rgba(0,0,0,0.3);
+  }
+  .pkg-modal-img{width:100%; height:320px; object-fit:cover; display:block;}
+  .pkg-modal-close{
+    position:absolute; top:16px; right:16px;
+    width:38px; height:38px; border-radius:50%;
+    background:var(--paper); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-size:1.1rem; line-height:1;
+    transition:background 0.2s ease;
+  }
+  .pkg-modal-close:hover{background:var(--sand);}
+  .pkg-modal-body{padding:36px 40px 40px;}
+  .pkg-modal-body .pkg-tag{margin-bottom:14px;}
+  .pkg-modal-body h3{font-size:1.9rem; margin-bottom:8px;}
+  .pkg-modal-sub{color:#4c5b54; font-size:0.98rem; margin-bottom:22px;}
+  .pkg-modal-meta{
+    display:flex; gap:28px; padding:18px 0; margin-bottom:24px;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    font-size:0.86rem;
+  }
+  .pkg-modal-meta div b{display:block; font-family:'Fraunces',serif; font-size:1.15rem; color:var(--jungle); font-weight:500;}
+  .pkg-modal-meta div span{color:#66756e; font-size:0.78rem;}
+  .pkg-modal-body h4{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--clay);
+    margin-bottom:12px; margin-top:26px;
+  }
+  .pkg-modal-body h4:first-of-type{margin-top:0;}
+  .pkg-day{
+    display:flex; gap:16px; padding:14px 0;
+    border-top:1px solid var(--line);
+    font-size:0.9rem; color:#33433d;
+  }
+  .pkg-day:first-of-type{border-top:none;}
+  .pkg-day b{
+    font-family:'Fraunces',serif; font-weight:500; color:var(--ink);
+    flex-shrink:0; width:64px;
+  }
+  .pkg-includes{list-style:none; display:grid; gap:8px;}
+  .pkg-includes li{
+    position:relative; padding-left:18px; font-size:0.9rem; color:#33433d;
+  }
+  .pkg-includes li::before{
+    content:""; position:absolute; left:0; top:8px;
+    width:5px; height:5px; border-radius:50%; background:var(--clay);
+  }
+  .pkg-modal-cta{
+    display:inline-block; margin-top:28px;
+    background:var(--jungle); color:var(--paper);
+    padding:14px 26px; text-decoration:none;
+    font-size:0.9rem; letter-spacing:0.02em; border-radius:2px;
+    transition:background 0.2s ease;
+  }
+  .pkg-modal-cta:hover{background:var(--jungle-deep);}
+  @media (max-width:640px){
+    .pkg-modal-body{padding:28px 22px 30px;}
+    .pkg-modal-img{height:220px;}
+  }
+
+  /* ---------- HIGHLIGHTS STRIP ---------- */
+  .highlights{
+    padding:120px 32px 180px; max-width:1180px; margin:0 auto;
+  }
+  .highlights-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    border-top:1px solid var(--line);
+  }
+  .h-item{
+    padding:34px 22px 0; border-right:1px solid var(--line);
+  }
+  .h-item:last-child{border-right:none;}
+  .h-item svg{width:30px; height:30px; margin-bottom:18px; stroke:var(--clay);}
+  .h-item h3{font-size:1.05rem; margin-bottom:8px; font-weight:600;}
+  .h-item p{font-size:0.86rem; color:#5a6a63;}
+
+  /* ---------- CTA / CONTACT ---------- */
+  .cta{
+    background:var(--jungle); color:var(--paper);
+    padding:90px 32px; position:relative; overflow:hidden;
+  }
+  .cta-inner{
+    max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 1fr; gap:60px;
+  }
+  .cta h2{font-size:2.4rem; margin-bottom:18px;}
+  .cta p{color:rgba(251,248,242,0.75); max-width:400px; margin-bottom:10px;}
+  form{display:flex; flex-direction:column; gap:14px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  input, textarea, select{
+    background:rgba(251,248,242,0.06);
+    border:1px solid rgba(251,248,242,0.28);
+    color:var(--paper);
+    padding:13px 14px; font-family:'Work Sans', sans-serif; font-size:0.92rem;
+    border-radius:2px;
+  }
+  input::placeholder, textarea::placeholder{color:rgba(251,248,242,0.45);}
+  input:focus, textarea:focus, select:focus{
+    outline:2px solid var(--gold); outline-offset:1px;
+    border-color:var(--gold);
+  }
+  textarea{resize:vertical; min-height:90px;}
+  .form-submit{
+    background:var(--gold); color:var(--ink); border:none;
+    padding:14px; font-weight:500; font-size:0.94rem; cursor:pointer;
+    border-radius:2px; transition:background 0.2s ease;
+    margin-top:4px;
+  }
+  .form-submit:hover{background:#dab53a;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:rgba(251,248,242,0.7); padding:140px 32px 30px;}
+  .footer-grid{
+    max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:1.3fr repeat(4, 1fr); gap:40px;
+    padding-bottom:50px; border-bottom:1px solid rgba(251,248,242,0.12);
+  }
+  .footer-brand .logo{color:var(--paper);}
+  .footer-brand p{font-size:0.85rem; margin-top:14px; max-width:260px; color:rgba(251,248,242,0.55);}
+  footer h4{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:16px;
+  }
+  footer ul{list-style:none;}
+  footer li{margin-bottom:9px; font-size:0.86rem;}
+  footer a{text-decoration:none;}
+  footer a:hover{color:var(--paper);}
+.footer-bottom{
+    max-width:1180px;
+    margin:0 auto;
+    padding-top:26px;
+
+    display:flex;
+    justify-content:center;   /* Tengah horizontal */
+    align-items:center;       /* Tengah vertikal */
+
+    text-align:center;        /* Teks rata tengah */
+    font-size:0.78rem;
+    color:rgba(251,248,242,0.45);
+}
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .intro{grid-template-columns:1fr;}
+    .intro-label{position:static;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-visual{flex-direction:row;}
+    .about-card{flex:1;}
+    .highlights-grid{grid-template-columns:1fr 1fr;}
+    .h-item{border-bottom:1px solid var(--line); padding-bottom:24px;}
+    .cta-inner{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:640px){
+    .navlinks{display:none;}
+    .nav-cta{display:none;}
+    .menu-toggle{display:block;}
+    .hero-inner{grid-template-columns:1fr;}
+    .gate-wrap{max-width:200px; justify-self:start; margin-top:20px;}
+    .about-visual{flex-direction:column;}
+    .pkg-grid{grid-template-columns:1fr;}
+    .highlights-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 4C20 4 26 14 26 20C26 23.3 23.3 26 20 26C16.7 26 14 23.3 14 20C14 14 20 4 20 4Z" stroke="#C9A227" stroke-width="1.6"/>
+        <path d="M8 34C8 34 14 28 20 28C26 28 32 34 32 34" stroke="#1F4D3D" stroke-width="1.6"/>
+      </svg>
+      soulatourandtravel
+    </div>
+    <ul class="navlinks">
+      <li><a href="#tentang-kami">Tentang Kami</a></li>
+      <li><a href="#intro">Tentang Bali</a></li>
+      <li><a href="#paket">Paket Wisata</a></li>
+      <li><a href="#highlight">Keunggulan</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#tentang-kami">Tentang Kami</a></li>
+      <li><a href="#intro">Tentang Bali</a></li>
+      <li><a href="#paket">Paket Wisata</a></li>
+      <li><a href="#highlight">Keunggulan</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+</header>
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuToggle.classList.toggle('open', isOpen);
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuToggle.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow">Destinasi / Indonesia</p>
+      <h1>Bali, tanah <em>seribu pura</em> dan senja abadi</h1>
+      <p>Dari sawah berundak Ubud hingga tebing karang Uluwatu — kami rangkai perjalanan yang mengikuti ritme pulau ini, bukan sekadar daftar tempat untuk difoto.</p>
+      <div class="hero-actions">
+        <a href="#paket" class="btn-primary">Lihat Paket Wisata</a>
+        <a href="#kontak" class="btn-ghost">Konsultasi Gratis</a>
+      </div>
+    </div>
+    <div class="gate-wrap">
+      <svg viewBox="0 0 300 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 370 L10 160 Q10 60 90 40 L90 370" stroke="#C9A227" stroke-width="2"/>
+        <path d="M290 370 L290 160 Q290 60 210 40 L210 370" stroke="#C9A227" stroke-width="2"/>
+        <path d="M10 90 H90" stroke="#C9A227" stroke-width="1.4"/>
+        <path d="M210 90 H290" stroke="#C9A227" stroke-width="1.4"/>
+        <path d="M10 140 H90" stroke="#C9A227" stroke-width="1" opacity="0.6"/>
+        <path d="M210 140 H290" stroke="#C9A227" stroke-width="1" opacity="0.6"/>
+        <circle cx="150" cy="200" r="3" fill="#C9A227"/>
+        <path d="M120 370 Q150 300 180 370" stroke="#1F4D3D" stroke-width="1.4" opacity="0.7"/>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap hero-bottom">
+    <span>Waktu terbaik berkunjung — April–Oktober</span>
+  </div>
+</section>
+
+<section class="about-us" id="tentang-kami">
+  <div class="about-head">
+    <div>
+      <p class="eyebrow">Tentang Kami</p>
+      <h2>soulatourandtravel</h2>
+    </div>
+    <p>Sahabat perjalanan yang merancang setiap rute dari dalam, bukan dari brosur.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-card">
+        <span class="cap">Logo Kami</span>
+        <div class="about-logo-mark">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 4C20 4 26 14 26 20C26 23.3 23.3 26 20 26C16.7 26 14 23.3 14 20C14 14 20 4 20 4Z" stroke="#C9A227" stroke-width="1.6"/>
+            <path d="M8 34C8 34 14 28 20 28C26 28 32 34 32 34" stroke="#1F4D3D" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <h4>soulatourandtravel</h4>
+      </div>
+      <div class="about-card">
+        <span class="cap">Maskot Kami</span>
+        <div class="about-mascot-mark">
+          <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M56 30c-4-10-2-20 6-24" stroke="#C9A227" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M67 26c-2-11 2-20 10-23" stroke="#C9A227" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M78 28c0-11 5-19 13-21" stroke="#C9A227" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="72" cy="52" r="22" stroke="#1F4D3D" stroke-width="2"/>
+            <path d="M58 47a16 11 0 0028 0" stroke="#1F4D3D" stroke-width="1.4" opacity="0.55"/>
+            <circle cx="79" cy="49" r="2.4" fill="#1F4D3D"/>
+            <path d="M93 54 L107 57 L93 62Z" fill="#C1613F"/>
+            <path d="M52 64c-18 8-27 26-23 46 18 10 45 12 61-2 10-9 12-24 6-36-8-16-26-18-44-8Z" stroke="#1F4D3D" stroke-width="2"/>
+            <path d="M42 80c10-6 23-6 31 2-10 6-23 8-33 2Z" stroke="#C9A227" stroke-width="1.6"/>
+            <path d="M28 106 L12 120" stroke="#1F4D3D" stroke-width="2" stroke-linecap="round"/>
+            <path d="M32 114 L18 130" stroke="#1F4D3D" stroke-width="2" stroke-linecap="round"/>
+            <path d="M38 120 L26 138" stroke="#1F4D3D" stroke-width="2" stroke-linecap="round"/>
+            <path d="M64 110v14M52 110v10" stroke="#1F4D3D" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h4>Jalak — si penjelajah</h4>
+      </div>
+    </div>
+    <div class="about-copy">
+      <p>soulatourandtravel lahir dari kecintaan pada Indonesia yang sesungguhnya — bukan versi yang dipoles untuk brosur.</p>
+      <p>Sejak 2011, kami merancang perjalanan yang mengikuti napas tiap daerah: waktu istirahat yang cukup, pemandu yang benar-benar berasal dari sana, dan itinerary yang tak pernah terburu-buru. Kami memilih tetap kecil — cukup besar untuk melayani dengan baik, cukup kecil untuk tetap mengenal setiap tamu yang kami antar.</p>
+      <p>Ditemani Jalak, maskot kami yang terinspirasi dari Jalak Bali — burung endemik pulau ini yang langka namun setia pulang ke rumahnya — kami percaya perjalanan terbaik adalah yang membawa pulang cerita, bukan sekadar foto.</p>
+      <ul class="about-points">
+        <li>Berdiri sejak 2011, dijalankan sepenuhnya oleh tim lokal Indonesia</li>
+        <li>15+ tahun pengalaman merancang itinerary langsung di lapangan</li>
+        <li>4 kantor layanan tersebar di Indonesia</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="intro" id="intro">
+  <div class="intro-label">
+    <p class="eyebrow">Tentang Pulau</p>
+    <h2>Bukan sekadar pantai.</h2>
+  </div>
+  <div class="intro-text">
+    <p>Bali adalah pulau yang menyimpan lapisan demi lapisan — spiritual, alam, dan keseharian yang berjalan beriringan tanpa berebut perhatian.</p>
+    <p>Setiap pagi dimulai dengan canang sari di depan pintu, setiap sore berakhir dengan langit jingga di atas Tanah Lot. Di antaranya ada terasering Jatiluwih yang hijau tak berujung, pasar tradisional yang riuh, dan warung kecil dengan kopi kintamani yang tak pernah salah.</p>
+    <p>Kami menyusun setiap itinerary dengan ritme yang wajar — cukup ruang untuk menjelajah, cukup waktu untuk berhenti dan benar-benar melihat.</p>
+    <div class="stat-row">
+      <div class="stat"><b>2</b><span>Paket wisata kurasi</span></div>
+      <div class="stat"><b>4</b><span>Kantor layanan di Indonesia</span></div>
+      <div class="stat"><b>15+</b><span>Tahun pengalaman lokal</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="packages" id="paket">
+  <div class="section-head">
+    <h2>Paket Wisata Bali</h2>
+    <p>Dua rute pilihan — dibuat untuk fase hidup yang berbeda.</p>
+  </div>
+  <div class="pkg-grid">
+
+    <div class="pkg-card" data-pkg="golden">
+      <div class="pkg-img-wrap"><img class="pkg-img" src="https://images.unsplash.com/photo-1571984405176-5958bd9ac31d?q=80&w=1200&auto=format&fit=crop" alt="Kolam renang tepi pantai di Bali saat senja"></div>
+      <div class="pkg-body">
+        <span class="pkg-tag">Golden</span>
+        <h3>Bali Golden Getaway</h3>
+        <p>Villa privat, makan malam tepi tebing, dan senja keemasan di setiap sudut pulau.</p>
+        <div class="pkg-meta"><span></span><span class="price">Mulai Rp 7,5 jt</span><div class="pkg-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19L19 5M19 5H8M19 5V16" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-pkg="quarterlife">
+      <div class="pkg-img-wrap"><img class="pkg-img" src="https://images.unsplash.com/photo-1670241677718-cbdad6b818c6?q=80&w=1200&auto=format&fit=crop" alt="Sunset di pantai Canggu, Bali"></div>
+      <div class="pkg-body">
+        <span class="pkg-tag">Quarter-Life</span>
+        <h3>Bali The Quarter-Life Getaway</h3>
+        <p>Untuk kamu di usia 20-an yang butuh jeda — kopi enak, ombak, dan waktu untuk mikir ulang arah hidup.</p>
+        <div class="pkg-meta"><span></span><span class="price">Mulai Rp 3,9 jt</span><div class="pkg-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19L19 5M19 5H8M19 5V16" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="pkg-modal-overlay" id="pkgModalOverlay">
+  <div class="pkg-modal">
+    <button class="pkg-modal-close" id="pkgModalClose" aria-label="Tutup">✕</button>
+    <img class="pkg-modal-img" id="pkgModalImg" src="" alt="">
+    <div class="pkg-modal-body" id="pkgModalBody"></div>
+  </div>
+</div>
+
+<script>
+  const pkgData = {
+    golden: {
+      tag: "Golden",
+      title: "Bali Golden Getaway",
+      sub: "Perjalanan tenang untuk pasangan atau siapa pun yang ingin Bali versi paling mewah dan santai — villa privat, senja keemasan, dan pelayanan personal dari awal sampai akhir.",
+      img: "https://images.unsplash.com/photo-1571984405176-5958bd9ac31d?q=80&w=1600&auto=format&fit=crop",
+      duration: "5 Hari 4 Malam",
+      pax: "2–4 orang",
+      price: "Rp 7.500.000",
+      itinerary: [
+        { day: "Hari 1", text: "Penjemputan bandara, check-in villa privat dengan kolam pribadi di Ubud, makan malam pembuka di tepi sawah." },
+        { day: "Hari 2", text: "Sunrise trekking ringan di Campuhan Ridge, spa tradisional Bali, sore bebas menikmati villa." },
+        { day: "Hari 3", text: "Kunjungan Pura Tirta Empul dan Tegalalang, dilanjutkan makan siang di atas terasering." },
+        { day: "Hari 4", text: "Transfer ke Uluwatu, check-in cliff villa, makan malam romantis di tepi tebing sambil menonton Tari Kecak." },
+        { day: "Hari 5", text: "Waktu santai di pantai privat, pijat perpisahan, transfer ke bandara." }
+      ],
+      includes: [
+        "Villa privat dengan kolam renang, 4 malam",
+        "Mobil + sopir/pemandu pribadi selama trip",
+        "Semua tiket masuk sesuai itinerary",
+        "3x spa/pijat tradisional",
+        "Makan malam romantis tepi tebing (1x)",
+        "Sarapan setiap hari"
+      ]
+    },
+    quarterlife: {
+      tag: "Quarter-Life",
+      title: "Bali The Quarter-Life Getaway",
+      sub: "Dibuat untuk usia 20-an yang lagi butuh jeda dari rutinitas — campuran surfing, co-working cafe, sunset, dan waktu sendiri buat mikir ulang banyak hal, tanpa jadwal yang terlalu padat.",
+      img: "https://images.unsplash.com/photo-1670241677718-cbdad6b818c6?q=80&w=1600&auto=format&fit=crop",
+      duration: "4 Hari 3 Malam",
+      pax: "1 orang / grup kecil",
+      price: "Rp 3.900.000",
+      itinerary: [
+        { day: "Hari 1", text: "Check-in hostel/guesthouse aesthetic di Canggu, jalan sore ke Batu Bolong sambil ngopi di beach club lokal." },
+        { day: "Hari 2", text: "Kelas surfing untuk pemula di pantai Echo Beach, sore bebas eksplor co-working cafe sekitar Berawa." },
+        { day: "Hari 3", text: "Trip ke Ubud — Tegalalang, Bali Swing, dan sesi journaling santai di tengah sawah saat sunset." },
+        { day: "Hari 4", text: "Pagi santai, sarapan terakhir di cafe favorit, transfer ke bandara." }
+      ],
+      includes: [
+        "Penginapan aesthetic 3 malam (kamar private)",
+        "1x kelas surfing untuk pemula + peralatan",
+        "Transportasi antar lokasi selama trip",
+        "Tiket masuk Tegalalang & Bali Swing",
+        "Sarapan setiap hari",
+        "Akses grup komunitas sesama peserta trip"
+      ]
+    }
+  };
+
+  const overlay = document.getElementById('pkgModalOverlay');
+  const modalImg = document.getElementById('pkgModalImg');
+  const modalBody = document.getElementById('pkgModalBody');
+
+  function openPkgModal(key){
+    const d = pkgData[key];
+    if(!d) return;
+    modalImg.src = d.img;
+    modalImg.alt = d.title;
+    modalBody.innerHTML = `
+      <span class="pkg-tag">${d.tag}</span>
+      <h3>${d.title}</h3>
+      <p class="pkg-modal-sub">${d.sub}</p>
+      <div class="pkg-modal-meta">
+        <div><b>${d.duration}</b><span>Durasi</span></div>
+        <div><b>${d.pax}</b><span>Peserta</span></div>
+        <div><b>${d.price}</b><span>Mulai dari</span></div>
+      </div>
+      <h4>Itinerary</h4>
+      ${d.itinerary.map(i => `<div class="pkg-day"><b>${i.day}</b><span>${i.text}</span></div>`).join('')}
+      <h4>Termasuk</h4>
+      <ul class="pkg-includes">${d.includes.map(x => `<li>${x}</li>`).join('')}</ul>
+      <a href="#kontak" class="pkg-modal-cta">Tanya & Booking Paket Ini</a>
+    `;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePkgModal(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.pkg-card').forEach(card => {
+    card.addEventListener('click', () => openPkgModal(card.dataset.pkg));
+  });
+  document.getElementById('pkgModalClose').addEventListener('click', closePkgModal);
+  overlay.addEventListener('click', (e) => { if(e.target === overlay) closePkgModal(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closePkgModal(); });
+  overlay.querySelector('.pkg-modal').addEventListener('click', (e) => {
+    if(e.target.closest('.pkg-modal-cta')) closePkgModal();
+  });
+</script>
+
+<section class="highlights" id="highlight">
+  <div class="section-head" style="margin-bottom:10px;">
+    <h2>Kenapa bersama kami</h2>
+    <p>Empat hal yang kami pegang di setiap perjalanan.</p>
+  </div>
+  <div class="highlights-grid">
+    <div class="h-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <h3>Pemandu lokal asli</h3>
+      <p>Bukan sekadar sopir — mereka lahir dan besar di desa yang kalian kunjungi.</p>
+    </div>
+    <div class="h-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      <h3>Itinerary tak terburu</h3>
+      <p>Cukup ruang untuk berhenti, tanpa jadwal yang mengejar-ngejar.</p>
+    </div>
+    <div class="h-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 21s-7-4.5-9-9a5 5 0 019-4 5 5 0 019 4c-2 4.5-9 9-9 9z"/></svg>
+      <h3>Ramah lingkungan</h3>
+      <p>Bermitra dengan penginapan dan operator yang menjaga pulau ini tetap lestari.</p>
+    </div>
+    <div class="h-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>
+      <h3>Harga transparan</h3>
+      <p>Tanpa biaya tersembunyi — semua tercantum jelas sejak penawaran pertama.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="kontak">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 4C20 4 26 14 26 20C26 23.3 23.3 26 20 26C16.7 26 14 23.3 14 20C14 14 20 4 20 4Z" stroke="#C9A227" stroke-width="1.6"/>
+          <path d="M8 34C8 34 14 28 20 28C26 28 32 34 32 34" stroke="#1F4D3D" stroke-width="1.6"/>
+        </svg>
+        soulatourandtravel
+      </div>
+      <p>Merancang perjalanan yang mengikuti ritme Indonesia, satu pulau pada satu waktu.</p>
+    </div>
+    <div>
+      <h4>Destinasi</h4>
+      <ul>
+        <li><a href="#">Bali</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Perusahaan</h4>
+      <ul>
+        <li><a href="#tentang-kami">Tentang Kami</a></li>
+        <li><a href="#paket">Paket Wisata</a></li>
+        <li><a href="#highlight">Keunggulan</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kantor</h4>
+      <ul>
+        <li>Denpasar, Bali</li>
+        <li>Yogyakarta</li>
+        <li>Jakarta</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kontak</h4>
+      <ul>
+        <li>hello@soulatourandtravel.id</li>
+        <li>+62 123 456 7890</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 soulatourandtravel. All rights reserved.</span>
+  </div>
+</footer>
+
+</body>
+</html>
